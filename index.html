@@ -1,0 +1,1888 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <title>แบบทดสอบศาลยุติธรรม - นิติกรปฏิบัติการ</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    :root{
+      --bg0:#0f0c29;
+      --bg1:rgba(102,126,234,0.28);
+      --bg2:rgba(118,75,162,0.28);
+
+      --card:rgba(255,255,255,0.95);
+      --glass:rgba(255,255,255,0.10);
+      --glass-border:rgba(255,255,255,0.20);
+
+      --text:#ffffff;
+      --text-dim:rgba(255,255,255,0.85);
+      --text-muted:rgba(255,255,255,0.70);
+      --text-dark:#2d3748;
+
+      --grad-primary:linear-gradient(135deg,#667eea 0%,#764ba2 100%);
+      --grad-accent:linear-gradient(135deg,#f093fb 0%,#f5576c 100%);
+      --grad-success:linear-gradient(135deg,#4facfe 0%,#00f2fe 100%);
+      --grad-danger:linear-gradient(135deg,#e74c3c 0%,#c0392b 100%);
+
+      --shadow:0 20px 60px rgba(0,0,0,0.35);
+      --shadow-soft:0 8px 32px rgba(0,0,0,0.25);
+      --radius-xl:30px;
+      --radius-lg:25px;
+      --radius-md:18px;
+      --radius-sm:14px;
+
+      --focus:0 0 0 4px rgba(79,172,254,0.35);
+
+      color-scheme: dark;
+    }
+
+    html[data-theme="light"]{
+      --bg0:#f6f7fb;
+      --bg1:rgba(102,126,234,0.18);
+      --bg2:rgba(118,75,162,0.16);
+
+      --card:rgba(255,255,255,0.98);
+      --glass:rgba(15,12,41,0.06);
+      --glass-border:rgba(15,12,41,0.10);
+
+      --text:#1f2937;
+      --text-dim:rgba(31,41,55,0.85);
+      --text-muted:rgba(31,41,55,0.65);
+      --text-dark:#1f2937;
+
+      --shadow:0 18px 50px rgba(17,24,39,0.18);
+      --shadow-soft:0 8px 28px rgba(17,24,39,0.12);
+
+      color-scheme: light;
+    }
+
+    body{
+      font-family:'Kanit','Sarabun',sans-serif;
+      min-height:100vh;
+      padding:20px;
+      color:var(--text);
+      background:var(--bg0);
+      background-image:
+        radial-gradient(at 0% 0%, var(--bg1) 0px, transparent 55%),
+        radial-gradient(at 100% 100%, var(--bg2) 0px, transparent 55%);
+      overflow-x:hidden;
+      position:relative;
+    }
+
+    body::before{
+      content:"";
+      position:fixed;inset:0;
+      pointer-events:none;z-index:0;
+      background:
+        radial-gradient(circle at 20% 50%, rgba(102,126,234,0.10) 0%, transparent 55%),
+        radial-gradient(circle at 80% 80%, rgba(118,75,162,0.10) 0%, transparent 55%);
+      opacity:0.9;
+    }
+
+    .container{max-width:980px;margin:0 auto;position:relative;z-index:1}
+
+    /* Particles */
+    .particles{position:fixed;inset:0;overflow:hidden;z-index:0;pointer-events:none}
+    .particle{
+      position:absolute;width:4px;height:4px;border-radius:50%;
+      background:rgba(255,255,255,0.55);
+      box-shadow:0 0 10px rgba(255,255,255,0.25);
+      animation:float linear infinite;
+      opacity:0;
+    }
+    @keyframes float{
+      0%{transform:translateY(110vh) rotate(0deg);opacity:0}
+      10%{opacity:1}
+      90%{opacity:1}
+      100%{transform:translateY(-120px) rotate(360deg);opacity:0}
+    }
+
+    /* Top widgets */
+    .topbar{
+      position:fixed;left:20px;right:20px;top:16px;
+      display:flex;justify-content:space-between;gap:12px;
+      z-index:1000;
+      pointer-events:none;
+    }
+    .chip{
+      pointer-events:auto;
+      display:flex;align-items:center;gap:10px;
+      background:var(--glass);
+      backdrop-filter: blur(12px);
+      border:1px solid var(--glass-border);
+      border-radius:999px;
+      padding:10px 16px;
+      box-shadow:var(--shadow-soft);
+      user-select:none;
+    }
+    .chip .icon{font-size:1.2em}
+    .chip .mono{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; font-weight:700}
+    .chip button{
+      border:none;background:transparent;color:var(--text);
+      font-size:1.05em;cursor:pointer;padding:2px 4px;
+    }
+    .chip button:focus-visible{outline:none;box-shadow:var(--focus);border-radius:10px}
+
+    /* Header */
+    .header{
+      background:var(--glass);
+      backdrop-filter: blur(20px);
+      border:1px solid var(--glass-border);
+      border-radius:var(--radius-xl);
+      padding:42px 30px;
+      margin-top:70px;
+      margin-bottom:26px;
+      box-shadow:var(--shadow-soft);
+      position:relative;overflow:hidden;
+      animation: slideDown .55s ease-out;
+    }
+    .header::before{
+      content:"";
+      position:absolute;inset:-60%;
+      background: linear-gradient(45deg, transparent, rgba(255,255,255,0.06), transparent);
+      animation: headerShine 3.2s linear infinite;
+    }
+    @keyframes headerShine{
+      0%{transform:translateX(-100%) translateY(-100%) rotate(45deg)}
+      100%{transform:translateX(100%) translateY(100%) rotate(45deg)}
+    }
+    .header h1{
+      font-size:2.45em;font-weight:800;
+      background:var(--grad-primary);
+      -webkit-background-clip:text;background-clip:text;
+      -webkit-text-fill-color:transparent;
+      margin-bottom:10px;
+      position:relative;z-index:1;
+      letter-spacing:0.2px;
+    }
+    .subtitle{font-size:1.1em;color:var(--text-dim);position:relative;z-index:1}
+    .rule-box{
+      margin-top:16px;
+      background: rgba(255,255,255,0.10);
+      border:1px solid rgba(255,255,255,0.18);
+      border-radius:var(--radius-md);
+      padding:16px 18px;
+      line-height:1.75;
+      color:var(--text-dim);
+      position:relative;z-index:1;
+    }
+
+    .toolbar{
+      margin-top:18px;
+      display:flex;gap:10px;justify-content:center;flex-wrap:wrap;
+      position:relative;z-index:1;
+    }
+
+    /* Buttons */
+    .btn{
+      border:none;cursor:pointer;
+      border-radius:999px;
+      padding:12px 18px;
+      font-family:'Kanit',sans-serif;
+      font-weight:700;
+      transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+      box-shadow:0 8px 25px rgba(102,126,234,0.25);
+      background:var(--grad-primary);
+      color:#fff;
+      letter-spacing:0.2px;
+    }
+    .btn:hover{transform:translateY(-2px);filter:saturate(1.05);box-shadow:0 12px 34px rgba(102,126,234,0.35)}
+    .btn:active{transform:translateY(0)}
+    .btn:focus-visible{outline:none;box-shadow:var(--focus)}
+    .btn.secondary{background:linear-gradient(135deg,#95a5a6,#7f8c8d)}
+    .btn.admin{background:linear-gradient(135deg,#9b59b6,#8e44ad)}
+    .btn.ghost{
+      background:rgba(255,255,255,0.10);
+      box-shadow:none;
+      border:1px solid rgba(255,255,255,0.20);
+    }
+    html[data-theme="light"] .btn.ghost{border:1px solid rgba(15,12,41,0.18);}
+
+    /* Stats */
+    .stats-container{
+      display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:18px;
+      animation: fadeInUp .6s ease-out;
+    }
+    .stat-card{
+      background:var(--glass);
+      backdrop-filter: blur(18px);
+      border:1px solid var(--glass-border);
+      border-radius:22px;
+      padding:22px 18px;
+      text-align:center;
+      box-shadow:var(--shadow-soft);
+      position:relative;overflow:hidden;
+      transition:transform .25s cubic-bezier(.34,1.56,.64,1), box-shadow .25s ease;
+    }
+    .stat-card::before{
+      content:"";position:absolute;inset:0;left:-120%;
+      background:linear-gradient(90deg,transparent,rgba(255,255,255,0.14),transparent);
+      transition:left .5s ease;
+    }
+    .stat-card:hover{transform:translateY(-7px) scale(1.03);box-shadow:var(--shadow)}
+    .stat-card:hover::before{left:120%}
+
+    .stat-label{font-size:.88em;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}
+    .stat-value{
+      font-size:2.35em;font-weight:900;
+      background:var(--grad-primary);
+      -webkit-background-clip:text;background-clip:text;
+      -webkit-text-fill-color:transparent;
+      line-height:1.05;
+    }
+    .stat-sub{margin-top:6px;font-size:.92em;color:var(--text-muted)}
+
+    /* Progress */
+    .progress-container{
+      background:var(--glass);
+      backdrop-filter: blur(12px);
+      border-radius:18px;
+      padding:14px;
+      border:1px solid var(--glass-border);
+      margin-bottom:18px;
+      box-shadow:var(--shadow-soft);
+    }
+    .progress-bar{
+      width:100%;height:14px;border-radius:999px;
+      background:rgba(255,255,255,0.12);
+      overflow:hidden;
+    }
+    html[data-theme="light"] .progress-bar{background:rgba(15,12,41,0.10)}
+    .progress-fill{
+      height:100%;
+      width:0%;
+      border-radius:999px;
+      background:var(--grad-success);
+      transition:width .45s cubic-bezier(.4,0,.2,1);
+      box-shadow:0 0 18px rgba(79,172,254,0.35);
+      position:relative;
+    }
+    .progress-fill::after{
+      content:"";position:absolute;inset:0;
+      background:linear-gradient(90deg,transparent,rgba(255,255,255,0.35),transparent);
+      animation: shimmer 2.1s infinite;
+      transform:translateX(-100%);
+    }
+    @keyframes shimmer{to{transform:translateX(100%)}}
+
+    /* Question Card */
+    .question-card{
+      background:var(--card);
+      border-radius:var(--radius-xl);
+      padding:34px;
+      box-shadow:var(--shadow);
+      border:1px solid rgba(255,255,255,0.45);
+      position:relative;overflow:hidden;
+      animation: fadeInUp .75s ease-out;
+      color:var(--text-dark);
+      margin-bottom:18px;
+    }
+    html[data-theme="light"] .question-card{border:1px solid rgba(15,12,41,0.10)}
+    .question-card::before{
+      content:"";
+      position:absolute;inset:-60%;
+      background: radial-gradient(circle, rgba(102,126,234,0.12) 0%, transparent 68%);
+      animation: rotate 22s linear infinite;
+    }
+    @keyframes rotate{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+
+    .badges{
+      display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+      position:relative;z-index:1;margin-bottom:12px;
+    }
+    .badge{
+      padding:9px 14px;border-radius:999px;font-weight:800;font-size:.9em;
+      backdrop-filter: blur(10px);
+      box-shadow:0 6px 18px rgba(0,0,0,0.12);
+      user-select:none;
+      transition:transform .2s ease;
+    }
+    .badge:hover{transform:scale(1.05)}
+    .badge.qid{background:var(--grad-primary);color:#fff}
+    .badge.streak{background:var(--grad-accent);color:#fff}
+    .badge.hint{background:linear-gradient(135deg,#ffeaa7,#fdcb6e);color:#2d3748;font-size:.82em}
+
+    .question-text{
+      position:relative;z-index:1;
+      font-size:1.35em;font-weight:700;line-height:1.75;
+    }
+
+    /* Options */
+    .options-grid{display:grid;gap:12px;margin-bottom:12px}
+    .option-btn{
+      position:relative;overflow:hidden;
+      text-align:left;
+      background:#fff;
+      border:2px solid rgba(102,126,234,0.20);
+      border-radius:16px;
+      padding:18px 18px 18px 62px;
+      cursor:pointer;
+      font-size:1.05em;
+      font-weight:650;
+      font-family:'Sarabun',sans-serif;
+      color:var(--text-dark);
+      box-shadow:0 8px 20px rgba(0,0,0,0.08);
+      transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    }
+    .option-btn::before{
+      content:"";position:absolute;inset:0;left:-120%;
+      background:linear-gradient(90deg,transparent,rgba(102,126,234,0.12),transparent);
+      transition:left .45s ease;
+    }
+    .option-btn:hover{transform:translateY(-2px);border-color:rgba(102,126,234,0.70);box-shadow:0 12px 28px rgba(102,126,234,0.18)}
+    .option-btn:hover::before{left:120%}
+    .option-btn:active{transform:scale(0.99)}
+    .option-btn:focus-visible{outline:none;box-shadow:var(--focus)}
+    .shortcut{
+      position:absolute;left:14px;top:50%;transform:translateY(-50%);
+      width:34px;height:34px;border-radius:10px;
+      display:flex;align-items:center;justify-content:center;
+      font-weight:900;color:#fff;
+      background:var(--grad-primary);
+      box-shadow:0 8px 18px rgba(102,126,234,0.25);
+    }
+
+    .option-btn.correct{
+      background:var(--grad-success);
+      color:#fff;border-color:transparent;
+      animation: correctPulse .55s ease-out;
+    }
+    .option-btn.wrong{
+      background:var(--grad-danger);
+      color:#fff;border-color:transparent;
+      animation: shake .45s ease-out;
+    }
+    .option-btn.correct .shortcut,
+    .option-btn.wrong .shortcut{background:rgba(255,255,255,0.28)}
+    @keyframes correctPulse{0%{transform:scale(1)}50%{transform:scale(1.03);box-shadow:0 0 26px rgba(79,172,254,0.55)}100%{transform:scale(1)}}
+    @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
+
+    /* Feedback Modal */
+    .modal-overlay{
+      position:fixed;inset:0;
+      background:rgba(15,12,41,0.92);
+      backdrop-filter: blur(10px);
+      display:none;align-items:center;justify-content:center;
+      z-index:1500;
+      animation: fadeIn .25s ease-out;
+      padding:18px;
+    }
+    html[data-theme="light"] .modal-overlay{background:rgba(17,24,39,0.82)}
+    .modal-overlay.show{display:flex}
+    .feedback-box{
+      width:min(560px, 100%);
+      background:var(--card);
+      border-radius:var(--radius-xl);
+      padding:34px;
+      box-shadow:var(--shadow);
+      border:1px solid rgba(255,255,255,0.35);
+      animation: scaleIn .35s cubic-bezier(.34,1.56,.64,1);
+      color:var(--text-dark);
+      text-align:center;
+      position:relative;
+    }
+    html[data-theme="light"] .feedback-box{border:1px solid rgba(15,12,41,0.10)}
+    @keyframes scaleIn{from{transform:scale(0.92);opacity:0}to{transform:scale(1);opacity:1}}
+    @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+    .feedback-icon{font-size:4.2em;margin-bottom:10px}
+    .feedback-title{font-size:1.75em;font-weight:900;margin-bottom:10px}
+    .feedback-msg{font-size:1.05em;line-height:1.75;margin-bottom:14px}
+    .feedback-reason{
+      text-align:left;
+      background:rgba(0,0,0,0.06);
+      border:1px solid rgba(0,0,0,0.08);
+      border-radius:18px;
+      padding:14px 16px;
+      margin:10px 0 18px 0;
+    }
+    .feedback-reason.hidden{display:none}
+    .reason-label{font-weight:900;margin-bottom:6px}
+    .reason-text{white-space:pre-wrap;line-height:1.65;opacity:0.95}
+
+    /* End Screen */
+    .end-screen{
+      background:var(--glass);
+      backdrop-filter: blur(28px);
+      border:1px solid var(--glass-border);
+      border-radius:var(--radius-xl);
+      padding:54px 38px;
+      box-shadow:var(--shadow-soft);
+      text-align:center;
+      animation: fadeInUp 0.6s ease-out;
+      margin-top:90px;
+    }
+    .end-screen.hidden{display:none}
+    .end-screen h1{
+      font-size:3.1em;margin-bottom:12px;
+      background:var(--grad-success);
+      -webkit-background-clip:text;background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+    .end-screen h2{font-size:1.55em;color:var(--text-dim);margin-bottom:10px}
+    .end-screen p{font-size:1.1em;color:var(--text-muted);margin-bottom:18px}
+    .end-stats{
+      display:grid;grid-template-columns:repeat(3,1fr);gap:12px;
+      margin:18px 0 22px;
+    }
+    .end-stat{
+      background:rgba(255,255,255,0.10);
+      border:1px solid rgba(255,255,255,0.18);
+      border-radius:18px;
+      padding:16px;
+    }
+    html[data-theme="light"] .end-stat{background:rgba(15,12,41,0.05);border:1px solid rgba(15,12,41,0.10)}
+    .end-stat .v{font-size:1.85em;font-weight:900;color:#4facfe;margin-bottom:4px}
+    .end-stat .l{font-size:.92em;color:var(--text-muted)}
+
+    /* Toast */
+    .toast{
+      position:fixed;top:90px;right:-420px;
+      display:flex;align-items:center;gap:12px;
+      background:var(--grad-primary);
+      color:#fff;
+      padding:16px 18px;
+      border-radius:18px;
+      box-shadow:var(--shadow-soft);
+      z-index:2000;
+      transition:right .45s cubic-bezier(.68,-.55,.265,1.55);
+      max-width:min(360px, 92vw);
+    }
+    .toast.show{right:20px}
+    .toast .ticon{font-size:1.7em}
+    .toast h4{font-size:1.05em;margin-bottom:2px}
+    .toast p{font-size:.92em;opacity:0.95}
+
+    /* Selection + Admin */
+    .panel{
+      background:var(--glass);
+      backdrop-filter: blur(28px);
+      border:1px solid var(--glass-border);
+      border-radius:var(--radius-lg);
+      box-shadow:var(--shadow-soft);
+      padding:34px;
+      animation: fadeInUp .55s ease-out;
+    }
+    .panel.hidden{display:none}
+    .panel h2{
+      text-align:center;
+      font-size:2em;
+      background:var(--grad-primary);
+      -webkit-background-clip:text;background-clip:text;
+      -webkit-text-fill-color:transparent;
+      margin-bottom:10px;
+    }
+    .panel .hint{color:var(--text-muted);text-align:center;margin-bottom:18px}
+
+    .legend{
+      display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:16px
+    }
+    .legend-item{
+      display:flex;align-items:center;gap:8px;
+      padding:8px 14px;
+      border-radius:999px;
+      background:rgba(255,255,255,0.10);
+      border:1px solid rgba(255,255,255,0.15);
+      color:var(--text-dim);
+      font-size:.9em;
+    }
+    html[data-theme="light"] .legend-item{background:rgba(15,12,41,0.05);border:1px solid rgba(15,12,41,0.10)}
+    .dot{width:12px;height:12px;border-radius:50%}
+    .dot.na{background:linear-gradient(135deg,#e74c3c,#c0392b)}
+    .dot.ip{background:linear-gradient(135deg,#f39c12,#e67e22)}
+    .dot.ok{background:linear-gradient(135deg,#2ecc71,#27ae60)}
+
+    .questions-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fill,minmax(72px,1fr));
+      gap:12px;
+      margin-bottom:18px;
+    }
+    .q-item{
+      aspect-ratio:1;
+      border-radius:16px;
+      display:flex;align-items:center;justify-content:center;
+      font-weight:900;font-size:1.15em;
+      cursor:pointer;
+      border:2px solid rgba(255,255,255,0.20);
+      transition:transform .22s cubic-bezier(.34,1.56,.64,1), box-shadow .22s ease;
+      position:relative;overflow:hidden;
+      color:#fff;
+      user-select:none;
+    }
+    .q-item::before{
+      content:"";position:absolute;inset:0;left:-120%;
+      background:linear-gradient(90deg,transparent,rgba(255,255,255,0.22),transparent);
+      transition:left .45s ease;
+    }
+    .q-item:hover{transform:scale(1.10) rotate(4deg);box-shadow:0 12px 28px rgba(0,0,0,0.25)}
+    .q-item:hover::before{left:120%}
+    .q-item.na{background:linear-gradient(135deg,#e74c3c,#c0392b)}
+    .q-item.ip{background:linear-gradient(135deg,#f39c12,#e67e22);animation:pulse 2s infinite}
+    .q-item.ok{background:linear-gradient(135deg,#2ecc71,#27ae60)}
+    @keyframes pulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.12)}}
+
+    /* Admin form */
+    .admin-list{display:flex;flex-direction:column;gap:12px;margin-bottom:12px}
+    .admin-item{
+      background:rgba(255,255,255,0.10);
+      border:1px solid rgba(255,255,255,0.18);
+      border-radius:18px;
+      padding:14px 14px;
+      cursor:pointer;
+      transition:transform .18s ease, background .18s ease;
+    }
+    html[data-theme="light"] .admin-item{background:rgba(15,12,41,0.05);border:1px solid rgba(15,12,41,0.10)}
+    .admin-item:hover{transform:translateX(8px);background:rgba(255,255,255,0.14)}
+    html[data-theme="light"] .admin-item:hover{background:rgba(15,12,41,0.08)}
+    .admin-item h4{color:var(--text);margin-bottom:6px}
+    .admin-item p{color:var(--text-muted);font-size:.92em}
+
+    .form{
+      background:rgba(255,255,255,0.10);
+      border:1px solid rgba(255,255,255,0.18);
+      border-radius:22px;
+      padding:22px;
+    }
+    html[data-theme="light"] .form{background:rgba(15,12,41,0.05);border:1px solid rgba(15,12,41,0.10)}
+    .form .row{margin-bottom:14px}
+    .form label{display:block;margin-bottom:6px;color:var(--text);font-weight:800}
+    .form input[type="text"], .form textarea{
+      width:100%;
+      padding:12px 12px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,0.25);
+      background:rgba(255,255,255,0.10);
+      color:var(--text);
+      font-family:'Sarabun',sans-serif;
+      font-size:1em;
+    }
+    html[data-theme="light"] .form input[type="text"], html[data-theme="light"] .form textarea{
+      border:1px solid rgba(15,12,41,0.14);
+      background:rgba(255,255,255,0.75);
+      color:var(--text-dark);
+    }
+    .form textarea{min-height:92px;resize:vertical}
+    .form input:focus, .form textarea:focus{outline:none;box-shadow:var(--focus);border-color:rgba(79,172,254,0.65)}
+    .choices{display:flex;flex-direction:column;gap:10px}
+    .choice{
+      display:flex;gap:10px;align-items:center;
+      padding:10px;border-radius:16px;
+      border:1px solid rgba(255,255,255,0.16);
+      background:rgba(255,255,255,0.06);
+    }
+    html[data-theme="light"] .choice{border:1px solid rgba(15,12,41,0.10);background:rgba(15,12,41,0.03)}
+    .choice input[type="radio"]{transform:scale(1.15);cursor:pointer}
+    .choice input[type="text"]{flex:1}
+
+    .form-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+    .btn.green{background:linear-gradient(135deg,#2ecc71,#27ae60)}
+    .btn.red{background:linear-gradient(135deg,#e74c3c,#c0392b)}
+    .btn.gray{background:linear-gradient(135deg,#95a5a6,#7f8c8d)}
+
+    /* Import modal (simple) */
+    .dialog-overlay{
+      position:fixed;inset:0;z-index:1600;
+      display:none;align-items:center;justify-content:center;
+      background:rgba(15,12,41,0.78);
+      backdrop-filter: blur(10px);
+      padding:18px;
+    }
+    html[data-theme="light"] .dialog-overlay{background:rgba(17,24,39,0.62)}
+    .dialog-overlay.show{display:flex}
+    .dialog{
+      width:min(980px, 100%);
+      background:var(--glass);
+      border:1px solid var(--glass-border);
+      border-radius:26px;
+      padding:22px;
+      box-shadow:var(--shadow);
+      color:var(--text);
+      position:relative;
+    }
+    .dialog h3{font-size:1.5em;margin-bottom:6px}
+    .dialog p{color:var(--text-muted);margin-bottom:12px;line-height:1.6}
+    .close-x{
+      position:absolute;top:10px;right:10px;
+      border:none;cursor:pointer;
+      width:42px;height:42px;border-radius:14px;
+      background:rgba(255,255,255,0.10);
+      border:1px solid rgba(255,255,255,0.16);
+      color:var(--text);
+      font-size:1.4em;
+    }
+    .close-x:focus-visible{outline:none;box-shadow:var(--focus)}
+    .dialog .split{display:grid;grid-template-columns:1.2fr 0.8fr;gap:12px}
+    .dialog textarea{
+      width:100%;
+      min-height:240px;
+      border-radius:16px;
+      padding:12px;
+      border:1px solid rgba(255,255,255,0.22);
+      background:rgba(0,0,0,0.18);
+      color:var(--text);
+      font-family:'Sarabun',sans-serif;
+      resize:vertical;
+    }
+    html[data-theme="light"] .dialog textarea{
+      background:rgba(255,255,255,0.72);
+      color:var(--text-dark);
+      border:1px solid rgba(15,12,41,0.12);
+    }
+    .preview{
+      border:1px solid rgba(255,255,255,0.16);
+      background:rgba(0,0,0,0.18);
+      border-radius:16px;
+      padding:12px;
+      max-height:240px;
+      overflow:auto;
+      white-space:pre-wrap;
+      color:var(--text-dim);
+    }
+    html[data-theme="light"] .preview{
+      background:rgba(255,255,255,0.72);
+      color:var(--text-dark);
+      border:1px solid rgba(15,12,41,0.12);
+    }
+
+    @keyframes slideDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes fadeInUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+
+    .hidden{display:none !important}
+
+    /* Confetti */
+    .confetti{
+      position:fixed;top:-10px;width:10px;height:10px;z-index:9999;
+      animation: confetti-fall 2.8s linear forwards;
+    }
+    @keyframes confetti-fall{to{transform:translateY(110vh) rotate(360deg);opacity:0}}
+
+    /* Responsive */
+    @media (max-width: 860px){
+      .stats-container{grid-template-columns:1fr;gap:12px}
+      .header{margin-top:92px}
+      .dialog .split{grid-template-columns:1fr}
+    }
+    @media (max-width: 520px){
+      body{padding:14px}
+      .header{padding:32px 18px}
+      .header h1{font-size:1.85em}
+      .question-card{padding:22px}
+      .question-text{font-size:1.18em}
+      .option-btn{padding:16px 14px 16px 56px}
+      .topbar{left:14px;right:14px}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="particles" id="particles"></div>
+
+  <div class="topbar">
+    <div class="chip" title="เวลา">
+      <span class="icon">⏱️</span>
+      <span class="mono" id="timer">00:00</span>
+    </div>
+
+    <div class="chip" title="ตั้งค่า">
+      <button id="themeBtn" aria-label="สลับธีม" title="สลับธีม">🌙</button>
+      <button id="soundBtn" aria-label="เปิด/ปิดเสียง" title="เปิด/ปิดเสียง">🔊</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">
+    <div class="ticon" id="toastIcon"></div>
+    <div>
+      <h4 id="toastTitle"></h4>
+      <p id="toastDesc"></p>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <!-- Selection -->
+    <div class="panel hidden" id="selection-screen">
+      <h2>📋 เลือกข้อที่ต้องการทำ</h2>
+      <div class="hint">คลิกหมายเลขข้อเพื่อเริ่ม หรือสุ่มทำต่อ</div>
+
+      <div class="legend">
+        <div class="legend-item"><span class="dot na"></span>ยังไม่ได้ทำ</div>
+        <div class="legend-item"><span class="dot ip"></span>ทำแล้ว 1 ครั้ง</div>
+        <div class="legend-item"><span class="dot ok"></span>ผ่านแล้ว (2 ครั้ง)</div>
+      </div>
+
+      <div class="questions-grid" id="questions-grid"></div>
+
+      <div class="toolbar">
+        <button class="btn" onclick="startRandomMode()">🎲 โหมดสุ่มข้อ</button>
+        <button class="btn ghost" onclick="backToGame()">↩️ กลับ</button>
+        <button class="btn admin" onclick="showAdminMode()">⚙️ โหมดแก้ไข</button>
+      </div>
+    </div>
+
+    <!-- Admin -->
+    <div class="panel hidden" id="admin-screen">
+      <h2>⚙️ โหมดแก้ไขข้อสอบ</h2>
+      <div class="hint">แก้ไขโจทย์ / ตัวเลือก / เฉลย / เหตุผล — แล้วระบบจะจำไว้ในเครื่องนี้ (localStorage)</div>
+
+      <div id="admin-list" class="admin-list"></div>
+
+      <div id="admin-form" class="form hidden" aria-live="polite">
+        <h3 style="margin-bottom:12px">แก้ไขข้อที่ <span id="edit-q-id"></span></h3>
+
+        <div class="row">
+          <label>โจทย์</label>
+          <textarea id="edit-question" placeholder="กรอกคำถาม..."></textarea>
+        </div>
+
+        <div class="row">
+          <label>เหตุผล/คำอธิบาย (จะแสดงเมื่อทำถูก)</label>
+          <textarea id="edit-reason" placeholder="กรอกเหตุผล/คำอธิบายเพิ่มเติม..."></textarea>
+        </div>
+
+        <div class="row">
+          <label>ตัวเลือก (ติ๊กคำตอบที่ถูก)</label>
+          <div class="choices">
+            <div class="choice">
+              <input type="radio" name="correct" value="0" id="radio-0">
+              <input type="text" id="choice-0" placeholder="ตัวเลือกที่ 1">
+            </div>
+            <div class="choice">
+              <input type="radio" name="correct" value="1" id="radio-1">
+              <input type="text" id="choice-1" placeholder="ตัวเลือกที่ 2">
+            </div>
+            <div class="choice">
+              <input type="radio" name="correct" value="2" id="radio-2">
+              <input type="text" id="choice-2" placeholder="ตัวเลือกที่ 3">
+            </div>
+            <div class="choice">
+              <input type="radio" name="correct" value="3" id="radio-3">
+              <input type="text" id="choice-3" placeholder="ตัวเลือกที่ 4">
+            </div>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn green" onclick="saveQuestion()">💾 บันทึก</button>
+          <button class="btn gray" onclick="cancelEdit()">❌ ยกเลิก</button>
+          <button class="btn red" onclick="deleteQuestion(editingQuestionId)">🗑️ ลบถาวร</button>
+        </div>
+      </div>
+
+      <div class="toolbar" style="margin-top:14px">
+        <button class="btn ghost" onclick="backFromAdmin()">↩️ กลับ</button>
+        <button class="btn" onclick="showAddNewQuestion()">➕ เพิ่มข้อใหม่</button>
+        <button class="btn ghost" onclick="openImportDialog()">🤖/📥 นำเข้า</button>
+        <button class="btn ghost" onclick="exportQuestions()">📤 ส่งออก JSON</button>
+      </div>
+    </div>
+
+    <!-- Game -->
+    <div id="game-screen">
+      <div class="header">
+        <h1>⚖️ แบบทดสอบศาลยุติธรรม</h1>
+        <div class="subtitle">นิติกรปฏิบัติการ — โหมดฝึก (ตอบถูก 2 ครั้งติดต่อกัน = ผ่าน)</div>
+
+        <div class="rule-box">
+          📚 กำลังศึกษา <b><span id="total-q">0</span></b> ข้อ |
+          ✅ ต้องตอบถูก 2 ครั้งติดต่อกันเพื่อ “ผ่าน” ข้อนั้น |
+          ⌨️ กดปุ่ม 1–4 เพื่อเลือกคำตอบ |
+          ⚙️ เปิดโหมดแก้ไขได้จากเมนู “เลือกข้อทำ”
+        </div>
+
+        <div class="toolbar">
+          <button class="btn" onclick="showSelection()">📋 เลือกข้อทำ</button>
+          <button class="btn ghost" onclick="resetProgressAndRestart()">🧹 รีเซ็ตความคืบหน้า</button>
+        </div>
+      </div>
+
+      <div class="stats-container">
+        <div class="stat-card">
+          <div class="stat-label">ผ่านแล้ว</div>
+          <div class="stat-value" id="mastered-val">0</div>
+          <div class="stat-sub" id="mastered-sub">/ 0 ข้อ</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">เหลืออยู่</div>
+          <div class="stat-value" id="queue-val">0</div>
+          <div class="stat-sub">ข้อ</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">ความแม่นยำ</div>
+          <div class="stat-value" id="accuracy-val">0%</div>
+          <div class="stat-sub">ถูกต้อง</div>
+        </div>
+      </div>
+
+      <div class="progress-container">
+        <div class="progress-bar">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="question-card" aria-live="polite">
+        <div class="badges">
+          <div class="badge streak" id="streak-label">🔥 Combo: 0/2</div>
+          <div class="badge hint">⌨️ 1–4</div>
+          <div class="badge qid" id="q-id-label">ข้อที่ -</div>
+        </div>
+        <div class="question-text" id="question-text">กำลังโหลด...</div>
+      </div>
+
+      <div class="options-grid" id="options-area"></div>
+    </div>
+
+    <!-- End -->
+    <div class="end-screen hidden" id="end-screen">
+      <h1>🎉 ยินดีด้วย!</h1>
+      <h2>คุณผ่านครบ <span id="totalq-label">0</span> ข้อแล้ว</h2>
+      <p>ฝึกต่อได้เสมอ หรือเพิ่ม/แก้ไขข้อสอบในโหมดแก้ไข</p>
+
+      <div class="end-stats">
+        <div class="end-stat">
+          <div class="v" id="final-time">00:00</div>
+          <div class="l">เวลาที่ใช้</div>
+        </div>
+        <div class="end-stat">
+          <div class="v" id="final-accuracy">0%</div>
+          <div class="l">ความแม่นยำ</div>
+        </div>
+        <div class="end-stat">
+          <div class="v" id="total-attempts">0</div>
+          <div class="l">ครั้งที่ตอบ</div>
+        </div>
+      </div>
+
+      <p id="end-note" style="opacity:.9;margin-top:6px"></p>
+
+      <div class="toolbar">
+        <button class="btn" onclick="location.reload()">เริ่มใหม่</button>
+        <button class="btn ghost" onclick="resetProgressAndRestart()">รีเซ็ตความคืบหน้า</button>
+        <button class="btn admin" onclick="showAdminMode()">โหมดแก้ไข/เพิ่มข้อ</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Feedback Modal -->
+  <div class="modal-overlay" id="feedback-modal" role="dialog" aria-modal="true" aria-label="ผลการตอบ">
+    <div class="feedback-box">
+      <div class="feedback-icon" id="fb-icon"></div>
+      <div class="feedback-title" id="fb-title"></div>
+      <div class="feedback-msg" id="fb-msg"></div>
+
+      <div class="feedback-reason hidden" id="fb-reason-wrap">
+        <div class="reason-label">เหตุผล</div>
+        <div class="reason-text" id="fb-reason"></div>
+      </div>
+
+      <button class="btn" id="fb-next-btn" onclick="nextQuestion()">ทำต่อไป ➜</button>
+    </div>
+  </div>
+
+  <!-- Import Dialog -->
+  <div class="dialog-overlay" id="import-dialog" role="dialog" aria-modal="true" aria-label="นำเข้าข้อสอบ">
+    <div class="dialog">
+      <button class="close-x" onclick="closeImportDialog()" aria-label="ปิด">×</button>
+      <h3>🤖/📥 นำเข้าข้อสอบ (Offline Parser)</h3>
+      <p>วาง “ข้อความข้อสอบ” หรือ “JSON Array” แล้วกด <b>วิเคราะห์</b> จากนั้นกด <b>นำเข้า</b> (จะ “แทนที่ทั้งหมด”)</p>
+
+      <div class="split">
+        <div>
+          <textarea id="import-text" placeholder="ตัวอย่าง:
+1) คำถาม…
+ก. ตัวเลือก
+ข. ตัวเลือก
+ค. ตัวเลือก
+ง. ตัวเลือก
+เฉลย: ข
+เหตุผล: …"></textarea>
+        </div>
+        <div>
+          <div class="preview" id="import-preview">ยังไม่ได้วิเคราะห์</div>
+        </div>
+      </div>
+
+      <div class="toolbar" style="margin-top:14px;justify-content:flex-start">
+        <button class="btn" onclick="analyzeImport()">🔎 วิเคราะห์/จัดรูป</button>
+        <button class="btn green" onclick="applyImport()">✅ นำเข้า (แทนที่ทั้งหมด)</button>
+        <button class="btn ghost" onclick="closeImportDialog()">❌ ปิด</button>
+      </div>
+
+      <div style="margin-top:10px;color:var(--text-muted);line-height:1.6">
+        หมายเหตุ: การนำเข้าจะรีเซ็ตความคืบหน้า (streak) เพื่อป้องกันเลขข้อไม่ตรงกับชุดใหม่
+      </div>
+    </div>
+  </div>
+
+<script>
+/* =========================
+   COJ Quiz v2 — improved
+   - Fix mapAnswerTokenToIndex bug (ก=0)
+   - Remove hard-coded counts (20/40)
+   - Proper theme system (data-theme)
+   - Audio unlock + mute toggle
+   - Admin open via ?admin=1
+   - Import/Export dialog styled
+   - Storage prefix to avoid old data conflicts
+   ========================= */
+
+const STORAGE_PREFIX = "coj_quiz_v2_";
+const LS = {
+  questions: STORAGE_PREFIX + "customQuestions",
+  progress:  STORAGE_PREFIX + "questionProgress",
+  theme:     STORAGE_PREFIX + "theme",
+  mute:      STORAGE_PREFIX + "mute"
+};
+
+// ---- Base questions (yours). Keep as-is; counts will auto-adjust ----
+const questionsDB = [
+  { id: 2, q: "ข้อใดเป็นนโยบายของประธานศาลฎีกาคนปัจจุบัน", c: ["คุณธรรมนำทาง", "สร้างศรัทธา", "พัฒนาคุณภาพ", "ถูกทุกข้อ"], a: 3 },
+  { id: 3, q: "ปัจจุบันศาลยุติธรรมใช้แผนยุทธศาสตร์ฉบับใด", c: ["ฉบับ พ.ศ. ๒๕๖๙ – ๒๕๗๒", "ฉบับ พ.ศ. ๒๕๖๐ - ๒๕๗๐", "ฉบับ พ.ศ. ๒๕๖๕ - ๒๕๗๕", "ฉบับ พ.ศ. ๒๕๖๑ - ๒๕๗๑"], a: 0 },
+  { id: 4, q: "ยุทธศาสตร์ศาลยุติธรรมมีกี่ข้อ", c: ["๗ ข้อ", "๖ ข้อ", "๕ ข้อ", "๘ ข้อ"], a: 2 },
+  { id: 5, q: "ข้อใดเป็นยุทธศาสตร์ศาลยุติธรรม", c: ["การอำนวยความยุติธรรมถูกต้องเป็นธรรมอย่างรวดเร็ว", "นวัตกรรมสมัยใหม่ และทุกคนเข้าถึงได้อย่างเสมอภาค", "พร้อมมุ่งสู่อนาคต และความเชื่อมั่นและศรัทธาของประชาชน", "ถูกทุกข้อ"], a: 3 },
+  { id: 6, q: "วิสัยทัศน์ศาลยุติธรรมคืออะไร", c: ["ศาลยุติธรรมอำนวยความยุติธรรมอย่างรวดเร็ว เข้าถึงได้ด้วยนวัตกรรมสมัยใหม่ เพื่อความเชื่อมั่นและความเท่าเทียมในสังคม", "ศาลยุติธรรมอำนวยความยุติธรรมด้วยความรวดเร็ว", "ศาลยุติธรรมอำนวยความยุติธรรมอย่างเป็นธรรม", "ไม่มีข้อใดถูก"], a: 0 },
+  { id: 7, q: "ข้อใดเป็นพันธกิจของศาลยุติธรรม", c: ["พิจารณาพิพากษาคดีด้วยความถูกต้องเป็นธรรมและรวดเร็ว", "คุ้มครองสิทธิเสรีภาพตามที่กฎหมายบัญญัติอย่างเสมอภาค", "อำนวยความยุติธรรมตามมาตรฐานสากล ทันสมัย และตอบสนองความต้องการของประชาชนในยุคดิจิทัล และดำรงความเชื่อมั่นและศรัทธาของประชาชน", "ถูกทุกข้อ"], a: 3 },
+  { id: 8, q: "FAIR หมายถึงอะไร", c: ["ค่านิยมองค์กรของสำนักงานศาลยุติธรรม", "ค่านิยมองค์กรของศาลยุติธรรม", "ค่านิยมองค์กรของข้าราชการศาลยุติธรรม", "ค่านิยมองค์กรของผู้พิพากษา"], a: 0 },
+  { id: 9, q: "คำว่า FAIR ตัวอักษร F หมายถึงอะไร", c: ["รวดเร็วด้านบริการ", "ปฏิบัติงานด้วยความรับผิดชอบ", "อยู่ในกรอบแห่งความซื่อสัตย์", "เป็นที่ประจักษ์ความน่าเชื่อถือ"], a: 0 },
+  { id: 10, q: "คำว่า FAIR ตัวอักษร A หมายถึงอะไร", c: ["รวดเร็วด้านบริการ", "ปฏิบัติงานด้วยความรับผิดชอบ", "อยู่ในกรอบแห่งความซื่อสัตย์", "เป็นที่ประจักษ์ความน่าเชื่อถือ"], a: 1 },
+  { id: 11, q: "คำว่า FAIR ตัวอักษร I หมายถึงอะไร", c: ["รวดเร็วด้านบริการ", "ปฏิบัติงานด้วยความรับผิดชอบ", "อยู่ในกรอบแห่งความซื่อสัตย์", "เป็นที่ประจักษ์ความน่าเชื่อถือ"], a: 2 },
+  { id: 12, q: "คำว่า FAIR ตัวอักษร R หมายถึงอะไร", c: ["รวดเร็วด้านบริการ", "ปฏิบัติงานด้วยความรับผิดชอบ", "อยู่ในกรอบแห่งความซื่อสัตย์", "เป็นที่ประจักษ์ความน่าเชื่อถือ"], a: 3 },
+  { id: 13, q: "สัญลักษณ์หรือแบรนด์ของศาลยุติธรรมประกอบด้วยตัวอักษรอะไรบ้าง", c: ["อักษร COJ สีน้ำเงินและโมเดลรูปค้อน", "อักษร COJ สีฟ้าและโมเดลรูปค้อน", "อักษร COJ สีน้ำเงินและโมเดลรูปขวาน", "อักษร COJ สีฟ้าและโมเดลรูปขวาน"], a: 0 },
+  { id: 14, q: "ใครเป็นผู้พิจารณาอนุมัติ เมื่ออธิบดีผู้พิพากษาภาค หรืออธิบดีผู้พิพากษาศาลชั้นต้น ต้องการจะเดินทางไปราชการภายในประเทศ", c: ["ประธานศาลฎีกา", "ประธานศาลอุทธรณ์", "ก.บ.ศ.", "ก.ต."], a: 0 },
+  { id: 15, q: "เลขาธิการสำนักงานศาลยุติธรรม จะเดินทางไปราชการในประเทศ ต้องได้รับอนุมัติจากใคร", c: ["ประธานศาลฎีกา", "ประธานศาลอุทธรณ์", "ก.บ.ศ.", "ก.ต."], a: 0 },
+  { id: 16, q: "นาย ก. รับราชการอยู่ในสำนักงานเลขานุการคณะกรรมการวินิจฉัยชี้ขาดอำนาจหน้าที่ระหว่างศาล ต้องการจะเดินทางไปราชการที่จังหวัดเชียงใหม่ ต้องได้รับอนุมัติจากใคร", c: ["ประธานศาลฎีกา", "ประธานศาลอุทธรณ์", "ก.บ.ศ.", "ก.ต."], a: 0 },
+  { id: 17, q: "นาย ก. รับราชการอยู่ในศาลอาญา ต้องการจะเดินทางไปราชการที่จังหวัดหนองคาย ต้องได้รับอนุมัติจากใคร", c: ["อธิบดีผู้พิพากษาศาลอาญา", "เลขาธิการสำนักงานศาลยุติธรรม", "รองอธิบดีผู้พิพากษาศาลอาญา", "ก.ศ."], a: 0 },
+  { id: 18, q: "นาย ก. รับราชการเป็นผู้พิพากษาหัวหน้าศาลจังหวัดสว่างแดนดิน ต้องการจะเดินทางไปราชการที่กรุงเทพมหานคร จะต้องได้รับอนุมัติจากใคร", c: ["ประธานศาลอุทธรณ์ภาค ๔", "อธิบดีผู้พิพากษาภาค ๔", "ก.บ.ศ.", "ประธานศาลฎีกา"], a: 1 },
+  { id: 19, q: "นาย ข. รับราชการตำแหน่งนิติกรชำนาญการพิเศษ ประจำอยู่ในสำนักศาลยุติธรรมประจำ ภาค ๔ ต้องการเดินทางไปราชการที่จังหวัดสงขลา จะต้องได้รับอนุมัติจากใคร", c: ["อธิบดีผู้พิพากษาภาค ๔", "ประธานศาลอุทธรณ์ภาค ๔", "ผู้อำนวยการที่ตนรับราชการอยู่", "เลขาอธิบดีผู้พิพากษาภาค ๔"], a: 0 },
+  { id: 20, q: "นาย ค. รับราชการอยู่ในศาลจังหวัดสว่างแดนดิน ต้องการจะเดินทางไปราชการที่จังหวัดภูเก็ต จะต้องได้รับอนุมัติจากใคร", c: ["อธิบดีผู้พิพากษาภาค ๔", "ผู้อำนวยการประจำศาลจังหวัดสว่างแดนดิน", "ผู้พิพากษาหัวหน้าศาลจังหวัดสว่างแดนดิน", "ไม่มีข้อใดถูก"], a: 2 },
+  { id: 21, q: "นาย ง. รับราชการเป็นผู้พิพากษาศาลจังหวัดร้อยเอ็ด ต้องการจะเดินทางราชการที่จังหวัดระยอง จะต้องได้รับอนุมัติจากใคร", c: ["อธิบดีผู้พิพากษาภาค ๔", "ผู้อำนวยการประจำศาลจังหวัดร้อยเอ็ด", "ผู้พิพากษาหัวหน้าศาลจังหวัดร้อยเอ็ด", "ไม่มีข้อใดถูก"], a: 2 },
+  { id: 22, q: "นาย ฉ. รับราชการอยู่ในสำนักงานศาลยุติธรรม ต้องการจะเดินทางไปราชการที่จังหวัดเชียงใหม่ จะต้องได้รับอนุมัติจากใคร", c: ["ประธานศาลฎีกา", "ผู้อำนวยการสำนักงานศาลยุติธรรม", "เลขาธิการสำนักงานศาลยุติธรรม", "ก.ศ."], a: 2 },
+  { id: 23, q: "ประธานศาลอุทธรณ์ จะเดินทางไปราชการในประเทศต้องได้รับอนุมัติจากใคร", c: ["ประธานศาลฎีกา", "ก.ต.", "ก.บ.ศ.", "อยู่ในดุลพินิจของประธานศาลอุทธรณ์ แต่ให้ประธานศาลอุทธรณ์แจ้งเป็นหนังสือให้ประธานศาลฎีกาทราบ"], a: 3 },
+  { id: 24, q: "การเดินทางไปราชการต่างประเทศของประธานศาลฎีกาทุกกรณี จะต้องได้รับอนุมัติจากใคร", c: ["อยู่ในดุลพินิจของประธานศาลฎีกา", "ก.ต.", "นายกรัฐมนตรี", "ก.บ.ศ."], a: 0 },
+  { id: 25, q: "หากประธานศาลอุทธรณ์ หรือรองประธานศาลฎีกา ต้องการจะเดินทางไปราชการต่างประเทศ จะต้องได้รับอนุมัติจากใคร", c: ["อยู่ในดุลพินิจของผู้เดินทางแต่ต้องแจ้งเป็นหนังสือให้ประธานศาลฎีกาทราบ", "ประธานศาลฎีกา", "ก.ต. และ ก.บ.ศ.", "ไม่มีข้อใดถูก"], a: 1 },
+  { id: 26, q: "หากเลขาธิการสำนักงานศาลยุติธรรม หรืออธิบดีผู้พิพากษาศาลชั้นต้น ต้องการจะเดินทางไปราชการต่างประเทศ จะต้องได้รับอนุมัติจากใคร", c: ["อยู่ในดุลพินิจของผู้เดินทางแต่ต้องแจ้งเป็นหนังสือให้ประธานศาลฎีกาทราบ", "ประธานศาลฎีกา", "ก.ต. และ ก.บ.ศ.", "ไม่มีข้อใดถูก"], a: 1 },
+  { id: 27, q: "นายเขียวรับราชการตำแหน่งนิติกรชำนาญการ อยู่ในศาลจังหวัดร้อยเอ็ด ต้องการเดินทางไปราชการต่างประเทศ จะต้องได้รับอนุมัติจากใคร", c: ["เลขาธิการสำนักงานศาลยุติธรรม", "ประธานศาลฎีกา", "ผู้พิพากษาหัวหน้าศาลจังหวัดร้อยเอ็ด", "ไม่มีข้อใดถูก"], a: 1 },
+  { id: 28, q: "นายขาวรับราชการตำแหน่งผู้พิพากษาหัวหน้าศาลจังหวัดมุกดาหาร ต้องการเดินทางไปราชการที่ต่างประเทศ ต้องได้รับอนุมัติจากใคร", c: ["อธิบดีผู้พิพากษาภาค ๔", "เลขาธิการสำนักงานศาลยุติธรรม", "ประธานศาลฎีกา", "ก.ต."], a: 2 },
+  { id: 29, q: "ผู้อำนวยการประจำศาลจังหวัดสว่างแดนดิน ต้องการเดินทางไปราชการต่างประเทศ จะต้องได้รับอนุมัติจากใคร", c: ["อธิบดีผู้พิพากษาภาค ๔", "เลขาธิการสำนักงานศาลยุติธรรม", "ประธานศาลฎีกา", "ก.ต."], a: 2 },
+  { id: 30, q: "นายแดงเป็นลูกจ้างชั่วคราวอยู่ในศาลจังหวัดขอนแก่น ต้องการจะเดินทางไปราชการที่จังหวัดสุไหงโกลก จะต้องได้รับอนุมัติจากใคร", c: ["ผู้พิพากษาหัวหน้าศาลจังหวัดขอนแก่น", "อธิบดีผู้พิพากษาภาค ๔", "ผู้อำนวยการประจำศาลจังหวัดขอนแก่น", "ผู้พิพากษาศาลจังหวัดขอนแก่น"], a: 0 },
+  { id: 31, q: "นายม่วงเป็นพนักงานราชการอยู่ในศาลแขวงอุดรธานี ต้องการเดินทางไปราชการที่ต่างประเทศ จะต้องได้รับอนุมัติจากใคร", c: ["อธิบดีผู้พิพากษาภาค ๔", "เลขาธิการสำนักงานศาลยุติธรรม", "ประธานศาลฎีกา", "ก.ต."], a: 2 },
+  { id: 32, q: "ในศาลชั้นต้น แบ่งคดีออกเป็นกี่ประเภท", c: ["๒ ประเภท", "๓ ประเภท", "๔ ประเภท", "๕ ประเภท"], a: 1 },
+  { id: 33, q: "ข้อใดเป็นประเภทคดีที่แบ่งไว้ในศาลชั้นต้น", c: ["คดีจัดการพิเศษ", "คดีสามัญ", "คดีสามัญพิเศษ", "ถูกทุกข้อ"], a: 3 },
+  { id: 34, q: "ข้อใดเป็นลักษณะคดีจัดการพิเศษ", c: ["คดีที่ไม่ยุ่งยาก และพิจารณาเสร็จในวันเดียว", "คดีที่มีความยุ่งยากซับซ้อน", "คดีที่ต้องสืบพยานและนัดฟังคำพิพากษา", "ถูกทุกข้อ"], a: 0 },
+  { id: 35, q: "ข้อใดเป็นคดีจัดการพิเศษ", c: ["คดีมโนสาเร่", "คดีไม่มีข้อยุ่งยาก", "คดีผู้บริโภค", "ถูกทุกข้อ"], a: 3 },
+  { id: 36, q: "ข้อใดเป็นคดีจัดการพิเศษ", c: ["คดีร้องขอจัดการมรดก", "คดีร้องขอคืนของกลาง", "คดีสืบพยานประเด็น", "ถูกทุกข้อ"], a: 3 },
+  { id: 37, q: "ข้อใดเป็นลักษณะคดีสามัญ", c: ["คดีที่ไม่ยุ่งยาก และพิจารณาเสร็จในวันเดียว", "คดีที่มีความยุ่งยากซับซ้อน", "คดีที่ต้องสืบพยานและนัดฟังคำพิพากษา", "ถูกทุกข้อ"], a: 2 },
+  { id: 38, q: "ข้อใดเป็นลักษณะของคดีสามัญพิเศษ", c: ["คดีสามัญที่มีความยุ่งยากซับซ้อน ไม่สามารถนัดสืบพยานต่อเนื่องกันไปจนเสร็จ จำเป็นต้องกำหนดวันนัดสืบพยานต่อเนื่องเป็นช่วง ๆ", "คดีสามัญที่มีผู้เสียหายจำนวนมาก มีการกระทำหลายกรรม หรือต้องใช้พยานหลักฐานจำนวนมาก", "คดีอาญาทุจริตและประพฤติมิชอบ", "ถูกทุกข้อ"], a: 3 },
+  { id: 39, q: "ประชาชนสามารถตรวจสอบความคืบหน้าของคดีว่าอยู่ในขั้นตอนใดจากระบบติดตามอะไร", c: ["Tracking System", "efiling", "Cios", "ถูกทุกข้อ"], a: 0 },
+  { id: 40, q: "สำนักงานศาลยุติธรรมจะต้องทบทวนความเหมาะสมของระยะเวลาการพิจารณาพิพากษาคดีแต่ละประเภทอย่างน้อยทุกกี่ปี", c: ["๑ ปี", "๒ ปี", "๓ ปี", "๔ ปี"], a: 2 }
+];
+
+let questionPool = [];
+let currentQ = null;
+
+let mastered = 0;
+let totalAttempts = 0;
+let correctAttempts = 0;
+
+let timerSeconds = 0;
+let timerInterval = null;
+
+let achievements = [];
+let editingQuestionId = null;
+
+let isMuted = false;
+
+// ---------- Helpers ----------
+function getTotalQ(){ return questionsDB.length; }
+function el(id){ return document.getElementById(id); }
+function clamp(n,min,max){ return Math.max(min, Math.min(max, n)); }
+
+function toast(icon, title, desc){
+  const t = el("toast");
+  el("toastIcon").textContent = icon;
+  el("toastTitle").textContent = title;
+  el("toastDesc").textContent = desc;
+  t.classList.add("show");
+  safeBeep(880, 0.12);
+  setTimeout(()=>t.classList.remove("show"), 2800);
+}
+
+// ---------- Theme ----------
+function loadTheme(){
+  const saved = localStorage.getItem(LS.theme);
+  const theme = (saved === "light" || saved === "dark") ? saved : "dark";
+  document.documentElement.dataset.theme = theme;
+  el("themeBtn").textContent = theme === "light" ? "☀️" : "🌙";
+}
+function toggleTheme(){
+  const cur = document.documentElement.dataset.theme || "dark";
+  const next = cur === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = next;
+  localStorage.setItem(LS.theme, next);
+  el("themeBtn").textContent = next === "light" ? "☀️" : "🌙";
+}
+
+// ---------- Audio (unlock + mute) ----------
+let audioContext = null;
+
+function getAudioContext(){
+  if (!audioContext){
+    audioContext = new (window.AudioContext || window.webkitAudioContext)();
+  }
+  if (audioContext.state === "suspended"){
+    audioContext.resume().catch(()=>{});
+  }
+  return audioContext;
+}
+
+function safeBeep(freq, dur, type="sine"){
+  if (isMuted) return;
+  try{
+    const ctx = getAudioContext();
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+    o.connect(g); g.connect(ctx.destination);
+    o.frequency.value = freq;
+    o.type = type;
+    g.gain.setValueAtTime(0.25, ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + dur);
+    o.start(ctx.currentTime);
+    o.stop(ctx.currentTime + dur);
+  }catch(e){}
+}
+
+function playCorrectSound(){
+  safeBeep(523.25,0.09);
+  setTimeout(()=>safeBeep(659.25,0.09), 85);
+  setTimeout(()=>safeBeep(783.99,0.18), 170);
+}
+function playWrongSound(){
+  safeBeep(200,0.14,"sawtooth");
+  setTimeout(()=>safeBeep(150,0.18,"sawtooth"), 140);
+}
+function playVictorySound(){
+  [523.25,587.33,659.25,783.99,880,1046.5].forEach((f,i)=>{
+    setTimeout(()=>safeBeep(f,0.14), i*70);
+  });
+}
+
+function loadMute(){
+  const saved = localStorage.getItem(LS.mute);
+  isMuted = (saved === "1");
+  el("soundBtn").textContent = isMuted ? "🔇" : "🔊";
+}
+function toggleMute(){
+  isMuted = !isMuted;
+  localStorage.setItem(LS.mute, isMuted ? "1" : "0");
+  el("soundBtn").textContent = isMuted ? "🔇" : "🔊";
+  toast(isMuted ? "🔇":"🔊", "ตั้งค่าเสียง", isMuted ? "ปิดเสียงแล้ว" : "เปิดเสียงแล้ว");
+}
+
+// ---------- Particles / Confetti ----------
+function createParticles(){
+  const container = el("particles");
+  if (!container) return;
+  container.innerHTML = "";
+  const n = 46;
+  for (let i=0;i<n;i++){
+    const p = document.createElement("div");
+    p.className = "particle";
+    p.style.left = (Math.random()*100) + "%";
+    p.style.animationDuration = (Math.random()*10 + 10) + "s";
+    p.style.animationDelay = (Math.random()*5) + "s";
+    container.appendChild(p);
+  }
+}
+
+function createConfetti(){
+  const colors = ["#667eea","#764ba2","#f093fb","#f5576c","#4facfe","#00f2fe"];
+  const count = 70; // reduced to be lighter
+  for (let i=0;i<count;i++){
+    const c = document.createElement("div");
+    c.className = "confetti";
+    c.style.left = (Math.random()*100) + "%";
+    c.style.background = colors[Math.floor(Math.random()*colors.length)];
+    c.style.opacity = (Math.random()*0.6 + 0.4);
+    c.style.transform = `rotate(${Math.random()*360}deg)`;
+    c.style.animationDelay = (Math.random()*0.25) + "s";
+    c.style.animationDuration = (Math.random()*1.2 + 2.0) + "s";
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(), 3200);
+  }
+}
+
+// ---------- Timer ----------
+function startTimer(){
+  if (timerInterval) clearInterval(timerInterval);
+  timerInterval = setInterval(()=>{
+    timerSeconds++;
+    const m = Math.floor(timerSeconds/60);
+    const s = timerSeconds%60;
+    el("timer").textContent = `${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;
+  }, 1000);
+}
+
+// ---------- Storage ----------
+function saveToLocalStorage(){
+  localStorage.setItem(LS.questions, JSON.stringify(questionsDB));
+  localStorage.setItem(LS.progress, JSON.stringify(questionPool.map(q => ({id:q.id, streak:q.streak}))));
+}
+
+function loadFromLocalStorage(){
+  const savedQuestions = localStorage.getItem(LS.questions);
+  const savedProgress  = localStorage.getItem(LS.progress);
+
+  // 1) questions
+  if (savedQuestions){
+    try{
+      const parsed = JSON.parse(savedQuestions);
+      if (Array.isArray(parsed)){
+        const sanitized = parsed
+          .filter(x => x && Number.isFinite(Number(x.id)) && typeof x.q === "string" && Array.isArray(x.c))
+          .map(x => ({
+            id: Number(x.id),
+            q: String(x.q),
+            reason: (typeof x.reason === "string") ? x.reason : "",
+            c: [x.c[0] ?? "", x.c[1] ?? "", x.c[2] ?? "", x.c[3] ?? ""].map(v => String(v)),
+            a: clamp(Number(x.a) || 0, 0, 3)
+          }))
+          .sort((a,b)=>a.id-b.id);
+
+        questionsDB.splice(0, questionsDB.length, ...sanitized);
+      }
+    }catch(e){}
+  }
+
+  // 2) progress cleanup (remove ids not exist)
+  if (savedProgress){
+    try{
+      const parsed = JSON.parse(savedProgress);
+      if (Array.isArray(parsed)){
+        const idSet = new Set(questionsDB.map(q=>q.id));
+        const cleaned = parsed
+          .filter(p => p && idSet.has(Number(p.id)))
+          .map(p => ({ id:Number(p.id), streak: Math.max(0, Number(p.streak)||0) }));
+        localStorage.setItem(LS.progress, JSON.stringify(cleaned));
+      }
+    }catch(e){}
+  }
+}
+
+function resetProgressAndRestart(){
+  try{ localStorage.removeItem(LS.progress); }catch(e){}
+  location.reload();
+}
+
+// ---------- UI ----------
+function updateCountsUI(){
+  el("total-q").textContent = String(getTotalQ());
+  el("totalq-label").textContent = String(getTotalQ());
+  el("mastered-sub").textContent = "/ " + String(getTotalQ()) + " ข้อ";
+}
+
+function updateUI(){
+  el("mastered-val").textContent = String(mastered);
+  const remaining = questionPool.filter(q => q.streak < 2).length;
+  el("queue-val").textContent = String(remaining);
+
+  const acc = totalAttempts > 0 ? Math.round((correctAttempts/totalAttempts)*100) : 0;
+  el("accuracy-val").textContent = acc + "%";
+
+  const total = getTotalQ();
+  const progress = total ? (mastered/total)*100 : 0;
+  el("progress-fill").style.width = progress + "%";
+}
+
+// ---------- Question flow ----------
+function buildQuestionPool(){
+  // progress map
+  const progressMap = new Map();
+  const savedProgress = localStorage.getItem(LS.progress);
+  if (savedProgress){
+    try{
+      const parsed = JSON.parse(savedProgress);
+      if (Array.isArray(parsed)){
+        parsed.forEach(p=>{
+          const id = Number(p?.id);
+          const st = Math.max(0, Number(p?.streak)||0);
+          if (Number.isFinite(id)) progressMap.set(id, st);
+        });
+      }
+    }catch(e){}
+  }
+
+  questionPool = questionsDB.map(q => ({
+    ...q,
+    streak: progressMap.get(q.id) ?? 0
+  }));
+
+  mastered = questionPool.filter(q => q.streak >= 2).length;
+}
+
+function loadQuestion(){
+  const pending = questionPool.filter(q => q.streak < 2);
+  if (pending.length === 0){
+    finishGame();
+    return;
+  }
+  currentQ = pending[Math.floor(Math.random()*pending.length)];
+  displayCurrentQuestion();
+}
+
+function displayCurrentQuestion(){
+  el("q-id-label").textContent = `ข้อที่ ${currentQ.id}`;
+  el("streak-label").textContent = `🔥 Combo: ${currentQ.streak}/2`;
+  el("question-text").textContent = currentQ.q;
+
+  const area = el("options-area");
+  area.innerHTML = "";
+
+  currentQ.c.forEach((text, idx)=>{
+    const b = document.createElement("button");
+    b.className = "option-btn";
+    b.innerHTML = `<div class="shortcut">${idx+1}</div>${escapeHTML(text)}`;
+    b.onclick = ()=>checkAnswer(idx, b);
+    area.appendChild(b);
+  });
+}
+
+function checkAnswer(selectedIndex, btn){
+  // unlock audio on first interaction
+  getAudioContext();
+
+  const all = document.querySelectorAll(".option-btn");
+  all.forEach(o => o.style.pointerEvents="none");
+
+  totalAttempts++;
+  const isCorrect = (selectedIndex === currentQ.a);
+
+  if (isCorrect){
+    correctAttempts++;
+    playCorrectSound();
+    btn.classList.add("correct");
+    currentQ.streak++;
+
+    const reason = (currentQ.reason && String(currentQ.reason).trim().length>0)
+      ? currentQ.reason
+      : "ยังไม่ได้ใส่เหตุผล/คำอธิบายสำหรับข้อนี้ (เพิ่มได้ในโหมดแก้ไข)";
+
+    if (currentQ.streak >= 2){
+      mastered++;
+      createConfetti();
+      showFeedback("🎉","ผ่านแล้ว!",`คุณตอบถูก 2 ครั้งติดต่อกัน ผ่านข้อ ${currentQ.id} แล้ว`, reason, "ทำต่อไป ➜");
+    }else{
+      showFeedback("✅","ถูกต้อง!",`ตอบถูกแล้ว — ต้องถูกอีก 1 ครั้งเพื่อผ่านข้อ ${currentQ.id}`, reason, "ทำต่อไป ➜");
+    }
+  }else{
+    playWrongSound();
+    btn.classList.add("wrong");
+    setTimeout(()=>{
+      if (all[currentQ.a]) all[currentQ.a].classList.add("correct");
+    }, 260);
+    currentQ.streak = 0;
+    showFeedback("❌","ผิดแล้ว!",`เฉลย: "${currentQ.c[currentQ.a]}"`, "", "ไปต่อ ➜");
+  }
+
+  saveToLocalStorage();
+  updateUI();
+  checkAchievements();
+}
+
+function showFeedback(icon, title, msg, reasonText="", btnText="ทำต่อไป ➜"){
+  el("fb-icon").textContent = icon;
+  el("fb-title").textContent = title;
+  el("fb-title").style.color = icon.includes("❌") ? "#e74c3c" : "#27ae60";
+  el("fb-msg").textContent = msg;
+
+  const wrap = el("fb-reason-wrap");
+  const r = el("fb-reason");
+  if (reasonText && String(reasonText).trim().length>0){
+    r.textContent = String(reasonText);
+    wrap.classList.remove("hidden");
+  }else{
+    r.textContent = "";
+    wrap.classList.add("hidden");
+  }
+
+  el("fb-next-btn").textContent = btnText;
+  setTimeout(()=>el("feedback-modal").classList.add("show"), 420);
+}
+
+function nextQuestion(){
+  el("feedback-modal").classList.remove("show");
+  setTimeout(loadQuestion, 220);
+}
+
+function finishGame(){
+  clearInterval(timerInterval);
+  createConfetti();
+  playVictorySound();
+
+  el("game-screen").classList.add("hidden");
+  el("end-screen").classList.remove("hidden");
+
+  const m = Math.floor(timerSeconds/60);
+  const s = timerSeconds%60;
+  el("final-time").textContent = `${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;
+
+  const acc = totalAttempts>0 ? Math.round((correctAttempts/totalAttempts)*100) : 0;
+  el("final-accuracy").textContent = acc + "%";
+  el("total-attempts").textContent = String(totalAttempts);
+
+  const endNote = el("end-note");
+  endNote.textContent = (totalAttempts===0)
+    ? "หมายเหตุ: คุณผ่านครบหมดแล้วจากรอบก่อน กด “รีเซ็ตความคืบหน้า” เพื่อเริ่มฝึกใหม่"
+    : "";
+}
+
+// ---------- Selection ----------
+function showSelection(){
+  el("game-screen").classList.add("hidden");
+  el("selection-screen").classList.remove("hidden");
+  renderQuestionGrid();
+}
+function backToGame(){
+  el("selection-screen").classList.add("hidden");
+  el("admin-screen").classList.add("hidden");
+  el("game-screen").classList.remove("hidden");
+  // keep current question displayed
+}
+function startRandomMode(){
+  el("selection-screen").classList.add("hidden");
+  el("game-screen").classList.remove("hidden");
+  loadQuestion();
+}
+function startSpecificQuestion(qId){
+  const q = questionPool.find(x => x.id === qId);
+  if (!q) return;
+  currentQ = q;
+  el("selection-screen").classList.add("hidden");
+  el("game-screen").classList.remove("hidden");
+  displayCurrentQuestion();
+}
+function renderQuestionGrid(){
+  const grid = el("questions-grid");
+  grid.innerHTML = "";
+  questionPool.forEach(q=>{
+    const d = document.createElement("div");
+    d.className = "q-item";
+    if (q.streak>=2) d.classList.add("ok");
+    else if (q.streak===1) d.classList.add("ip");
+    else d.classList.add("na");
+    d.textContent = q.id;
+    d.onclick = ()=>startSpecificQuestion(q.id);
+    grid.appendChild(d);
+  });
+}
+
+// ---------- Admin ----------
+const ADMIN_PASSWORD = "71180113";
+
+function showAdminMode(){
+  const password = prompt("🔐 กรุณาใส่รหัสผ่านเพื่อเข้าโหมดแก้ไข:");
+  
+  if (password === null) {
+    // ผู้ใช้กด Cancel
+    return;
+  }
+  
+  if (password !== ADMIN_PASSWORD) {
+    toast("❌", "รหัสผิด!", "รหัสผ่านไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง");
+    return;
+  }
+  
+  // รหัสถูกต้อง - เข้าโหมดแก้ไข
+  toast("✅", "เข้าสู่โหมดแก้ไข", "ยินดีต้อนรับสู่โหมดจัดการข้อสอบ");
+  el("game-screen").classList.add("hidden");
+  el("selection-screen").classList.add("hidden");
+  el("admin-screen").classList.remove("hidden");
+  renderAdminList();
+}
+
+function backFromAdmin(){
+  el("admin-screen").classList.add("hidden");
+  el("selection-screen").classList.remove("hidden");
+  renderQuestionGrid();
+}
+
+function renderAdminList(){
+  editingQuestionId = null;
+  el("admin-form").classList.add("hidden");
+  const list = el("admin-list");
+  list.innerHTML = "";
+
+  questionsDB.forEach(q=>{
+    const item = document.createElement("div");
+    item.className = "admin-item";
+    item.innerHTML = `<h4>ข้อ ${q.id}</h4><p>${escapeHTML(trunc(q.q, 90))}</p>`;
+    item.onclick = ()=>editQuestion(q.id);
+    list.appendChild(item);
+  });
+
+  if (questionsDB.length===0){
+    const empty = document.createElement("div");
+    empty.className = "admin-item";
+    empty.innerHTML = "<h4>ยังไม่มีข้อสอบ</h4><p>กด “เพิ่มข้อใหม่” หรือ “นำเข้า” ได้เลย</p>";
+    list.appendChild(empty);
+  }
+}
+
+function editQuestion(qId){
+  editingQuestionId = qId;
+  const q = questionsDB.find(x => x.id === qId);
+  if (!q) return;
+
+  el("admin-form").classList.remove("hidden");
+  el("edit-q-id").textContent = String(qId);
+  el("edit-question").value = q.q || "";
+  el("edit-reason").value = q.reason || "";
+
+  (q.c || ["","","",""]).forEach((v,i)=>{
+    const input = el(`choice-${i}`);
+    if (input) input.value = v || "";
+  });
+  const r = el(`radio-${clamp(q.a||0,0,3)}`);
+  if (r) r.checked = true;
+
+  // scroll to form
+  el("admin-form").scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+function validateQuestionForm(){
+  const qText = String(el("edit-question").value || "").trim();
+  const choices = [];
+  for (let i=0;i<4;i++){
+    choices.push(String(el(`choice-${i}`).value || "").trim());
+  }
+  if (!qText) return { ok:false, msg:"กรุณากรอก “โจทย์”" };
+  if (choices.some(c=>!c)) return { ok:false, msg:"กรุณากรอก “ตัวเลือก” ให้ครบ 4 ข้อ" };
+  return { ok:true, qText, choices };
+}
+
+function saveQuestion(){
+  if (editingQuestionId == null) return;
+  const q = questionsDB.find(x => x.id === editingQuestionId);
+  if (!q) return;
+
+  const v = validateQuestionForm();
+  if (!v.ok){
+    toast("⚠️","บันทึกไม่ได้", v.msg);
+    return;
+  }
+
+  q.q = v.qText;
+  q.reason = String(el("edit-reason").value || "").trim();
+  q.c = v.choices;
+
+  const radios = document.getElementsByName("correct");
+  for (let i=0;i<radios.length;i++){
+    if (radios[i].checked){
+      q.a = clamp(parseInt(radios[i].value,10) || 0, 0, 3);
+      break;
+    }
+  }
+
+  // sync pool
+  const pq = questionPool.find(x => x.id === editingQuestionId);
+  if (pq){
+    pq.q = q.q;
+    pq.reason = q.reason;
+    pq.c = [...q.c];
+    pq.a = q.a;
+  }
+
+  saveToLocalStorage();
+  playCorrectSound();
+  toast("✅","บันทึกสำเร็จ", `แก้ไขข้อ ${editingQuestionId} เรียบร้อย`);
+  cancelEdit();
+}
+
+function cancelEdit(){
+  editingQuestionId = null;
+  el("admin-form").classList.add("hidden");
+  renderAdminList();
+}
+
+function showAddNewQuestion(){
+  const maxId = questionsDB.length ? Math.max(...questionsDB.map(q=>q.id)) : 0;
+  const newId = maxId + 1;
+
+  const newQ = { id:newId, q:"", reason:"", c:["","","",""], a:0 };
+  questionsDB.push(newQ);
+  questionPool.push({ ...newQ, streak:0 });
+
+  saveToLocalStorage();
+  updateCountsUI();
+  editQuestion(newId);
+}
+
+function deleteQuestion(qId){
+  if (qId == null) return;
+  const ok = confirm(`ต้องการลบข้อ ${qId} แบบถาวรใช่ไหม?\n(ถ้าต้องการเก็บสำรอง ให้ส่งออก JSON ก่อน)`);
+  if (!ok) return;
+
+  const idx = questionsDB.findIndex(q => q.id === qId);
+  if (idx !== -1) questionsDB.splice(idx, 1);
+
+  const pidx = questionPool.findIndex(q => q.id === qId);
+  if (pidx !== -1) questionPool.splice(pidx, 1);
+
+  mastered = questionPool.filter(q => q.streak >= 2).length;
+
+  saveToLocalStorage();
+  updateCountsUI();
+  updateUI();
+
+  safeBeep(160,0.12,"sawtooth");
+  toast("🗑️","ลบถาวรแล้ว", `ลบข้อ ${qId} เรียบร้อย`);
+  cancelEdit();
+}
+
+// ---------- Export / Import ----------
+function exportQuestions(){
+  const data = JSON.stringify(questionsDB.map(q => ({
+    id:q.id, q:q.q, reason:q.reason||"", c:Array.isArray(q.c)?q.c:["","","",""], a:clamp(Number(q.a)||0,0,3)
+  })), null, 2);
+
+  const blob = new Blob([data], { type:"application/json;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "questions_export.json";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url), 500);
+}
+
+let __importCache = null;
+
+function openImportDialog(){
+  __importCache = null;
+  el("import-text").value = "";
+  el("import-preview").textContent = "ยังไม่ได้วิเคราะห์";
+  el("import-dialog").classList.add("show");
+}
+function closeImportDialog(){
+  el("import-dialog").classList.remove("show");
+}
+
+function analyzeImport(){
+  const input = String(el("import-text").value || "").trim();
+  const preview = el("import-preview");
+  if (!input){
+    preview.textContent = "กรุณาวางข้อความหรือ JSON ก่อน";
+    return;
+  }
+
+  let parsed = null;
+  let warnings = [];
+
+  // JSON first
+  if (input.startsWith("[") || input.startsWith("{")){
+    try{
+      const obj = JSON.parse(input);
+      const arr = Array.isArray(obj) ? obj : (Array.isArray(obj?.questions) ? obj.questions : null);
+      if (arr) parsed = arr;
+    }catch(e){
+      warnings.push("JSON ไม่ถูกต้อง — จะลองอ่านแบบข้อความแทน");
+    }
+  }
+
+  if (!parsed){
+    const res = parseQuestionsFromText(input);
+    parsed = res.questions;
+    warnings = warnings.concat(res.warnings);
+  }
+
+  const normalized = normalizeImportedQuestions(parsed, warnings);
+  __importCache = normalized.questions;
+
+  const lines = [];
+  lines.push(`พบทั้งหมด: ${normalized.questions.length} ข้อ`);
+  if (normalized.dropped>0) lines.push(`ข้าม/ตัดทิ้ง: ${normalized.dropped} บล็อก (รูปแบบไม่ครบ)`);
+  if (normalized.fixedChoices>0) lines.push(`จัดรูป/เติมตัวเลือกให้ครบ 4: ${normalized.fixedChoices} ข้อ`);
+  if (normalized.missingAnswer>0) lines.push(`ไม่พบ “เฉลย” ชัดเจน: ${normalized.missingAnswer} ข้อ (ตั้งเป็นข้อ 1 ชั่วคราว)`);
+  if (warnings.length){
+    lines.push("");
+    lines.push("คำเตือน:");
+    warnings.slice(0,10).forEach(w=>lines.push("• "+w));
+    if (warnings.length>10) lines.push(`…อีก ${warnings.length-10} รายการ`);
+  }
+  lines.push("");
+  lines.push("ตัวอย่าง 3 ข้อแรก:");
+  normalized.questions.slice(0,3).forEach(q=>{
+    lines.push(`- (#${q.id}) ${trunc(q.q, 80)}`);
+    lines.push(`  เฉลย: ${["ก","ข","ค","ง"][q.a] || "ก"} | เหตุผล: ${trunc(q.reason||"", 60)}`);
+  });
+
+  preview.textContent = lines.join("\n");
+}
+
+function applyImport(){
+  if (!__importCache) analyzeImport();
+  if (!__importCache || !Array.isArray(__importCache) || __importCache.length===0){
+    alert("ยังไม่มีข้อมูลนำเข้าที่ใช้ได้");
+    return;
+  }
+  const ok = confirm(`ต้องการ “แทนที่ชุดข้อสอบทั้งหมด” ด้วยข้อมูลที่นำเข้า (${__importCache.length} ข้อ) ใช่ไหม?\n\nหมายเหตุ: จะรีเซ็ตความคืบหน้า (streak)`);
+  if (!ok) return;
+
+  localStorage.setItem(LS.questions, JSON.stringify(__importCache));
+  localStorage.removeItem(LS.progress);
+  location.reload();
+}
+
+// ---------- Import parser ----------
+function parseQuestionsFromText(text){
+  const lines = text.replace(/\r\n/g,"\n").replace(/\r/g,"\n").split("\n");
+  const blocks = [];
+  let cur = [];
+  const isQStart = (line) => /^\s*(\d{1,4})\s*[\)\.:-]\s+/.test(line) || /^\s*ข้อ\s*\d{1,4}\s*[:\.\)]\s*/.test(line);
+
+  for (const raw of lines){
+    const line = raw.trim();
+    if (!line) continue;
+    if (isQStart(line) && cur.length){
+      blocks.push(cur);
+      cur = [line];
+    }else{
+      cur.push(line);
+    }
+  }
+  if (cur.length) blocks.push(cur);
+
+  const questions = [];
+  const warnings = [];
+
+  for (const b of blocks){
+    let qText = "";
+    let choices = [];
+    let ans = null;
+    let reason = "";
+
+    const first = b[0];
+    qText = first
+      .replace(/^\s*ข้อ\s*\d{1,4}\s*[:\.\)]\s*/,"")
+      .replace(/^\s*\d{1,4}\s*[\)\.:-]\s+/,"")
+      .trim();
+
+    for (let i=1;i<b.length;i++){
+      const ln = b[i];
+
+      const mAns = ln.match(/^\s*(เฉลย|คำตอบ)\s*[:：]\s*(.+)\s*$/i);
+      if (mAns){
+        ans = mapAnswerTokenToIndex((mAns[2]||"").trim());
+        continue;
+      }
+
+      const mReason = ln.match(/^\s*(เหตุผล|คำอธิบาย)\s*[:：]\s*(.*)\s*$/i);
+      if (mReason){
+        reason = (mReason[2]||"").trim();
+        for (let j=i+1;j<b.length;j++){
+          const nx = b[j];
+          if (/^\s*(เฉลย|คำตอบ)\s*[:：]/i.test(nx)) break;
+          if (/^\s*(ก|ข|ค|ง|A|B|C|D|a|b|c|d)\s*[\)\.:-]\s+/.test(nx)) break;
+          reason += (reason ? "\n" : "") + nx;
+          i = j;
+        }
+        continue;
+      }
+
+      const mChoice = ln.match(/^\s*(ก|ข|ค|ง|A|B|C|D|a|b|c|d)\s*[\)\.:-]\s+(.+)$/);
+      if (mChoice){
+        const label = mChoice[1];
+        let t = (mChoice[2]||"").trim();
+        // marker (ถูก) or *
+        if (/\(\s*ถูก\s*\)/.test(t) || /\*\s*$/.test(t)) ans = mapAnswerTokenToIndex(label);
+        t = t.replace(/\(\s*ถูก\s*\)/g,"").replace(/\*\s*$/,"").trim();
+        choices.push(t);
+        continue;
+      }
+
+      const mNum = ln.match(/^\s*(\d)\s*[\)\.:-]\s+(.+)$/);
+      if (mNum){
+        choices.push((mNum[2]||"").trim());
+        continue;
+      }
+
+      // append to question if still no choices yet
+      if (choices.length===0 && ans===null && !/^\s*(เฉลย|คำตอบ|เหตุผล|คำอธิบาย)\s*[:：]/i.test(ln)){
+        qText += (qText ? " " : "") + ln;
+      }
+    }
+
+    if (!qText) continue;
+    questions.push({ q:qText, c:choices, a:ans, reason });
+  }
+
+  if (questions.length===0) warnings.push("ไม่พบข้อสอบ — ตรวจรูปแบบเลขข้อ (เช่น 1) หรือ ข้อ 1:)");
+  return { questions, warnings };
+}
+
+/* FIXED: must use 'in' not truthy check, because ก=0 */
+function mapAnswerTokenToIndex(token){
+  if (!token) return null;
+  const t = String(token).trim();
+  const mapTH = { "ก":0, "ข":1, "ค":2, "ง":3 };
+  if (t in mapTH) return mapTH[t];
+
+  const up = t.toUpperCase();
+  const mapEN = { "A":0, "B":1, "C":2, "D":3 };
+  if (up in mapEN) return mapEN[up];
+
+  const num = parseInt(t,10);
+  if (num>=1 && num<=4) return num-1;
+
+  const m = t.match(/(ก|ข|ค|ง|A|B|C|D)/i);
+  return m ? mapAnswerTokenToIndex(m[1]) : null;
+}
+
+function normalizeImportedQuestions(arr, warningsRef){
+  const questions = [];
+  let dropped = 0, fixedChoices = 0, missingAnswer = 0;
+  const seen = new Set();
+
+  const safeStr = (x)=> (x==null ? "" : String(x)).trim();
+
+  (Array.isArray(arr) ? arr : []).forEach(raw=>{
+    if (!raw){ dropped++; return; }
+
+    const qText = safeStr(raw.q || raw.question || raw.title);
+    if (!qText){ dropped++; return; }
+
+    const key = qText.replace(/\s+/g," ").toLowerCase();
+    if (seen.has(key)) return;
+    seen.add(key);
+
+    let choices = raw.c || raw.choices || raw.options || [];
+    if (!Array.isArray(choices)) choices = [];
+    choices = choices.map(safeStr).filter(Boolean);
+
+    if (choices.length===0 && (raw.a || raw.b || raw.c1 || raw.d)){
+      const cand = [raw.a, raw.b, raw.c1, raw.d].map(safeStr).filter(Boolean);
+      if (cand.length) choices = cand;
+    }
+
+    if (choices.length !== 4) fixedChoices++;
+    while (choices.length < 4) choices.push(`(ตัวเลือก ${choices.length+1})`);
+    if (choices.length > 4) choices = choices.slice(0,4);
+
+    let ans = raw.a;
+    if (typeof ans === "string") ans = mapAnswerTokenToIndex(ans);
+    if (!Number.isFinite(Number(ans))) ans = mapAnswerTokenToIndex(raw.answer);
+    ans = Number(ans);
+    if (!(ans>=0 && ans<=3)){ ans = 0; missingAnswer++; }
+
+    const reason = safeStr(raw.reason || raw.explain || raw.explanation);
+
+    questions.push({
+      id: questions.length + 1,
+      q: qText,
+      reason,
+      c: choices,
+      a: ans
+    });
+  });
+
+  if (questions.length===0) warningsRef.push("นำเข้าไม่สำเร็จ: ไม่มีข้อที่รูปแบบครบ");
+  return { questions, dropped, fixedChoices, missingAnswer };
+}
+
+// ---------- Achievements (lightweight) ----------
+function showAchievement(icon, title, desc){
+  toast(icon, title, desc);
+}
+
+function checkAchievements(){
+  // Perfect 5 start
+  if (correctAttempts===5 && totalAttempts===5 && !achievements.includes("perfect-5")){
+    achievements.push("perfect-5");
+    showAchievement("🎯","เริ่มต้นโหดมาก!","ตอบถูก 5 ข้อแรกติดต่อกัน");
+  }
+  // Speed half
+  if (mastered >= Math.ceil(getTotalQ()/2) && timerSeconds < 120 && !achievements.includes("speed-half")){
+    achievements.push("speed-half");
+    showAchievement("⚡","ไวมาก!","ผ่านอย่างน้อยครึ่งหนึ่งภายใน 2 นาที");
+  }
+}
+
+// ---------- Keyboard shortcuts ----------
+document.addEventListener("keydown", (e)=>{
+  const key = e.key;
+  if (key >= "1" && key <= "4"){
+    const idx = parseInt(key,10) - 1;
+    const buttons = document.querySelectorAll(".option-btn");
+    if (buttons[idx] && buttons[idx].style.pointerEvents !== "none"){
+      buttons[idx].click();
+    }
+  }
+  if (key === "Escape"){
+    // close dialogs/modals
+    el("feedback-modal").classList.remove("show");
+    el("import-dialog").classList.remove("show");
+  }
+});
+
+// ---------- Utilities ----------
+function trunc(s, n){
+  const t = String(s||"");
+  return t.length > n ? t.slice(0,n) + "…" : t;
+}
+function escapeHTML(s){
+  return String(s).replace(/[&<>"']/g, (m)=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[m]));
+}
+
+// ---------- Init ----------
+function init(){
+  loadTheme();
+  loadMute();
+
+  el("themeBtn").addEventListener("click", toggleTheme);
+  el("soundBtn").addEventListener("click", toggleMute);
+
+  createParticles();
+
+  loadFromLocalStorage();
+  buildQuestionPool();
+
+  updateCountsUI();
+  updateUI();
+
+  // reset session metrics
+  mastered = questionPool.filter(q => q.streak >= 2).length;
+  totalAttempts = 0;
+  correctAttempts = 0;
+  timerSeconds = 0;
+  achievements = [];
+
+  startTimer();
+
+  // If user wants admin immediately: ?admin=1
+  try{
+    const url = new URL(window.location.href);
+    if (url.searchParams.get("admin") === "1"){
+      showAdminMode();
+      return;
+    }
+  }catch(e){}
+
+  // If everything is already mastered from previous sessions
+  if (questionPool.filter(q => q.streak < 2).length === 0){
+    finishGame();
+    return;
+  }
+
+  loadQuestion();
+}
+init();
+</script>
+</body>
+</html>
